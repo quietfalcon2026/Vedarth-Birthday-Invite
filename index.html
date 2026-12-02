@@ -613,7 +613,6 @@
 <body>
   <!-- Background Music (plays when Hanumanji is tapped) -->
   <audio id="bgMusic" loop preload="auto" playsinline>
-    <source src="music.mp3" type="audio/mpeg" />
     <source src="music.mp4" type="video/mp4" />
   </audio>
 
@@ -764,7 +763,6 @@
           return a === 0 || (r > 235 && g > 235 && b > 235);
         };
 
-        // Seed flood-fill from all 4 outer edges
         for (let x = 0; x < w; x++) {
           queue.push(x, (h - 1) * w + x);
         }
@@ -780,7 +778,7 @@
           const idx = pos * 4;
           if (!isNearWhite(idx)) continue;
 
-          data[idx + 3] = 0; // Make transparent
+          data[idx + 3] = 0;
 
           const x = pos % w;
           const y = (pos - x) / w;
