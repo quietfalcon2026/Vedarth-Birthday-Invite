@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vedarth's 1st Birthday Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fredoka:wght@500;600&family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Fine-tune Hanumanji's perch on Page 1 if needed */
+      --hanuman-top: 12.5%;
+      --hanuman-left: 48.5%;
+      --hanuman-width: 44%;
+
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --gold-deep: #b45309;
+      --saffron: #ea580c;
+      --crimson: #8b0000;
+      --crimson-dark: #5c0000;
+      --cream: #fdf8ef;
+      --forest: #2d4a22;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #1b2418;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Mobile-first stage container */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      max-height: 900px;
+      overflow: hidden;
+      background: var(--cream);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==================== FLOATING MUSIC TOGGLE ==================== */
+    .music-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(253, 230, 138, 0.9);
+      background: rgba(92, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      color: var(--gold-light);
+      font-size: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.2s ease;
+    }
+
+    .music-toggle.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .music-toggle:active {
+      transform: scale(0.92);
+    }
+
+    .music-toggle.playing {
+      animation: musicPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50%      { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+    }
+
+    /* ==================== PAGE SYSTEM ==================== */
+    .page {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* ==================== SHARED 9:16 CARD STAGE ==================== */
+    .card-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .card-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 100%;
+      max-width: calc(100dvh * 9 / 16);
+    }
+
+    .template-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* ==================== PAGE 1: COVER & HANUMANJI ==================== */
+    #page-1.exiting {
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.8s ease 0.45s, transform 0.9s ease 0.35s;
+    }
+
+    .hanuman-btn {
+      position: absolute;
+      top: var(--hanuman-top);
+      left: var(--hanuman-left);
+      width: var(--hanuman-width);
+      transform: translateX(-50%);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      z-index: 10;
+      outline: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .divine-glow {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      width: 82%;
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 214, 102, 0.72) 0%,
+        rgba(251, 146, 60, 0.32) 45%,
+        rgba(255, 214, 102, 0) 72%
+      );
+      animation: auraPulse 2.4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .tap-ripple {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      width: 58%;
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2.5px solid rgba(245, 158, 11, 0.78);
+      animation: rippleOut 2.2s ease-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hanuman-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 8px 14px rgba(120, 53, 15, 0.28));
+      animation: gentleFloat 2.8s ease-in-out infinite;
+      transform-origin: center bottom;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .tap-pill {
+      position: absolute;
+      top: -14%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(11px, 3vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.4);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      animation: badgeBounce 1.9s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .tap-pill::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0 6px;
+      border-style: solid;
+      border-color: #ea580c transparent transparent transparent;
+    }
+
+    /* Fly-away state */
+    .hanuman-btn.flying .tap-pill,
+    .hanuman-btn.flying .tap-ripple {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .hanuman-btn.flying .divine-glow {
+      animation: auraBurst 0.85s ease-out forwards;
+    }
+
+    .hanuman-btn.flying .hanuman-img {
+      animation: hanumanFlyAway 1.05s cubic-bezier(0.32, -0.22, 0.25, 1) forwards;
+    }
+
+    /* ==================== PAGE 2: BIRTHDAY DETAILS TEMPLATE ==================== */
+    #page-2 {
+      transform: scale(0.97);
+    }
+
+    #page-2.active {
+      transform: scale(1);
+    }
+
+    .page2-nav-bar {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 15;
+    }
+
+    .nav-pill-btn {
+      border: none;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-next-scroll {
+      flex: 1;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      color: #fff;
+      background: linear-gradient(135deg, #b91c1c, #ea580c);
+      border: 1.5px solid var(--gold-light);
+      box-shadow: 0 8px 22px rgba(185, 28, 28, 0.45);
+      animation: nextPulse 2.2s ease-in-out infinite;
+    }
+
+    .btn-mini-back {
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: #fff;
+      background: rgba(27, 36, 24, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* ==================== PAGE 3: ROYAL SCROLL / SCRIPT THEME ==================== */
+    #page-3 {
+      background:
+        radial-gradient(circle at top, rgba(253, 230, 138, 0.45), transparent 55%),
+        linear-gradient(180deg, #e0f2fe 0%, #fef3c7 52%, #d9f99d 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 16px;
+      overflow-y: auto;
+    }
+
+    .scroll-scene {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Top & Bottom Wooden/Gold Rollers */
+    .scroll-roller {
+      width: 100%;
+      height: 24px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #78350f 0%, #f59e0b 32%, #fde68a 50%, #b45309 78%, #451a03 100%);
+      box-shadow: 0 6px 14px rgba(69, 26, 3, 0.45);
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .scroll-roller::before,
+    .scroll-roller::after {
+      content: '';
+      width: 18px;
+      height: 30px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #451a03, #f59e0b, #fde68a, #78350f);
+      border: 1px solid #451a03;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .scroll-roller::before { margin-left: -6px; }
+    .scroll-roller::after  { margin-right: -6px; }
+
+    /* Hanging Crimson Tassels */
+    .tassel {
+      position: absolute;
+      top: 18px;
+      width: 10px;
+      height: 54px;
+      background: linear-gradient(180deg, #f59e0b 0%, #f59e0b 22%, #991b1b 22%, #dc2626 100%);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      z-index: 4;
+    }
+
+    .tassel.left  { left: 12px; }
+    .tassel.right { right: 12px; }
+
+    /* Crimson Royal Scroll Body */
+    .scroll-body {
+      width: 90%;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.14), transparent 60%),
+        linear-gradient(180deg, #7f1d1d 0%, #991b1b 45%, #7f1d1d 100%);
+      border-left: 3px solid #f59e0b;
+      border-right: 3px solid #f59e0b;
+      padding: 24px 20px 26px;
+      color: var(--cream);
+      text-align: center;
+      position: relative;
+      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.45), 0 14px 32px rgba(69, 26, 3, 0.35);
+      transform-origin: top center;
+      transform: scaleY(0.08);
+      opacity: 0;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, opacity 0.5s ease 0.1s;
+    }
+
+    #page-3.active .scroll-body {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+
+    /* Inner decorative golden frame */
+    .scroll-inner-border {
+      border: 1.5px solid rgba(253, 230, 138, 0.55);
+      border-radius: 10px;
+      padding: 18px 14px;
+      position: relative;
+    }
+
+    .scroll-diyas {
+      font-size: 1rem;
+      letter-spacing: 10px;
+      margin-bottom: 10px;
+      opacity: 0.95;
+    }
+
+    .script-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.35rem;
+      font-weight: 400;
+      color: var(--gold-light);
+      line-height: 1.1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      margin-bottom: 4px;
+    }
+
+    .script-subtitle {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fcd34d;
+      margin-bottom: 14px;
+    }
+
+    .divider-ornament {
+      width: 68%;
+      height: 1px;
+      margin: 12px auto;
+      background: linear-gradient(90deg, transparent, #fde68a, transparent);
+    }
+
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #fffbeb;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .event-datetime {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--gold-light);
+      background: rgba(69, 26, 3, 0.38);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .venue-address {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      line-height: 1.48;
+      color: #fef3c7;
+      margin-bottom: 16px;
+    }
+
+    .scroll-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .scroll-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .scroll-btn:active {
+      transform: scale(0.96);
+    }
+
+    .scroll-btn-map {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #3b0a0a;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .scroll-btn-call {
+      background: rgba(255, 251, 235, 0.14);
+      color: #fef3c7;
+      border: 1.5px solid rgba(253, 230, 138, 0.65);
+    }
+
+    .scroll-footer-nav {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .footer-chip {
+      background: rgba(69, 26, 3, 0.75);
+      color: #fef3c7;
+      border: 1px solid rgba(253, 230, 138, 0.5);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* ==================== SPARKLES ==================== */
+    .sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbe6 0%, #fbbf24 55%, rgba(234, 88, 12, 0) 100%);
+      box-shadow: 0 0 10px #fbbf24;
+      pointer-events: none;
+      animation: sparkleFly 0.95s ease-out forwards;
+    }
+
+    /* ==================== KEYFRAMES ==================== */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%      { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+      50%      { transform: translate(-50%, -50%) scale(1.14); opacity: 1; }
+    }
+
+    @keyframes rippleOut {
+      0%   { transform: translate(-50%, -50%) scale(0.75); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+    }
+
+    @keyframes badgeBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    @keyframes auraBurst {
+      0%   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+    }
+
+    @keyframes hanumanFlyAway {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        filter: drop-shadow(0 8px 14px rgba(120, 53, 15, 0.28));
+      }
+      18% {
+        transform: translate(0, 10px) scale(0.92, 0.88) rotate(-4deg);
+        filter: drop-shadow(0 0 24px rgba(251, 191, 36, 0.95));
+      }
+      45% {
+        transform: translate(28px, -110px) scale(1.15) rotate(-14deg);
+        filter: drop-shadow(-14px 28px 22px rgba(251, 191, 36, 0.95));
+      }
+      100% {
+        transform: translate(115px, -110vh) scale(0.75) rotate(-24deg);
+        opacity: 0;
+        filter: drop-shadow(-24px 55px 30px rgba(245, 158, 11, 0.9));
+      }
+    }
+
+    @keyframes sparkleFly {
+      0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+    }
+
+    @keyframes nextPulse {
+      0%, 100% { box-shadow: 0 8px 20px rgba(185, 28, 28, 0.42); }
+      50%      { box-shadow: 0 8px 28px rgba(245, 158, 11, 0.72); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Music (plays when Hanumanji is tapped) -->
+  <audio id="bgMusic" loop preload="auto" playsinline>
+    <source src="music.mp3" type="audio/mpeg" />
+    <source src="music.mp4" type="video/mp4" />
+  </audio>
+
+  <div class="app-shell">
+    <!-- Floating Mute / Unmute Button -->
+    <button id="musicToggle" class="music-toggle" aria-label="Toggle music">🔊</button>
+
+    <!-- ==================== PAGE 1: COVER ==================== -->
+    <section id="page-1" class="page active">
+      <div class="card-stage">
+        <div class="card-wrapper">
+          <img
+            src="template.png"
+            alt="Vedarth's 1st Birthday Invitation"
+            class="template-bg"
+          />
+
+          <button
+            id="hanumanBtn"
+            class="hanuman-btn"
+            aria-label="Tap Hanumanji to open invitation and play music"
+          >
+            <span class="tap-pill">✨ Tap to Open ✨</span>
+            <span class="divine-glow"></span>
+            <span class="tap-ripple"></span>
+            <img
+              src="hanuman.png"
+              alt="Bal Hanumanji"
+              class="hanuman-img"
+            />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: BIRTHDAY DETAILS ==================== -->
+    <section id="page-2" class="page">
+      <div class="card-stage">
+        <div class="card-wrapper">
+          <img
+            src="template2.png"
+            alt="Join us for Vedarth's Birthday Celebration"
+            class="template-bg"
+          />
+
+          <div class="page2-nav-bar">
+            <button id="backTo1Btn" class="nav-pill-btn btn-mini-back">← Back</button>
+            <button id="toPage3Btn" class="nav-pill-btn btn-next-scroll">
+              📜 Venue & Map Details →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: ROYAL SCROLL (SCRIPT THEME) ==================== -->
+    <section id="page-3" class="page">
+      <div class="scroll-scene">
+        <div class="scroll-roller"></div>
+        <span class="tassel left"></span>
+        <span class="tassel right"></span>
+
+        <div class="scroll-body">
+          <div class="scroll-inner-border">
+            <div class="scroll-diyas">🪔 🪔 🪔</div>
+            <h2 class="script-heading">Venue & Blessings</h2>
+            <p class="script-subtitle">Vedarth's 1st Birthday</p>
+
+            <div class="divider-ornament"></div>
+
+            <div class="venue-name">Hotel Ramaya</div>
+            <div class="event-datetime">14 December 2026 · 7:00 PM Onwards</div>
+
+            <p class="venue-address">
+              Raja Pancham Singh Marg, Mela Road,<br />
+              Opposite Akashwani Staff Campus,<br />
+              Gwalior, Madhya Pradesh 474002
+            </p>
+
+            <div class="scroll-actions">
+              <a
+                href="https://share.google/PPIeIyKdUcF7pNqCL"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="scroll-btn scroll-btn-map"
+              >
+                📍 Open in Google Maps
+              </a>
+
+              <a href="tel:+919893450703" class="scroll-btn scroll-btn-call">
+                📞 Call: 98934 50703
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-roller"></div>
+
+        <div class="scroll-footer-nav">
+          <button id="backTo2Btn" class="footer-chip">← Invitation</button>
+          <button id="replayAllBtn" class="footer-chip">↺ Replay Cover</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="sparkleLayer" class="sparkle-layer"></div>
+
+  <script>
+    const page1 = document.getElementById('page-1');
+    const page2 = document.getElementById('page-2');
+    const page3 = document.getElementById('page-3');
+
+    const hanumanBtn = document.getElementById('hanumanBtn');
+    const backTo1Btn = document.getElementById('backTo1Btn');
+    const toPage3Btn = document.getElementById('toPage3Btn');
+    const backTo2Btn = document.getElementById('backTo2Btn');
+    const replayAllBtn = document.getElementById('replayAllBtn');
+
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const sparkleLayer = document.getElementById('sparkleLayer');
+
+    let isAnimating = false;
+
+    function startMusic() {
+      bgMusic.volume = 0.85;
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            musicToggle.classList.add('visible', 'playing');
+            musicToggle.textContent = '🔊';
+          })
+          .catch(() => {
+            musicToggle.classList.add('visible');
+            musicToggle.textContent = '🔇';
+          });
+      }
+    }
+
+    musicToggle.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.textContent = '🔊';
+        musicToggle.classList.add('playing');
+      } else {
+        bgMusic.pause();
+        musicToggle.textContent = '🔇';
+        musicToggle.classList.remove('playing');
+      }
+    });
+
+    function burstSparkles(originEl) {
+      const rect = originEl.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle';
+
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.4;
+        const distance = 65 + Math.random() * 115;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance - 40;
+
+        dot.style.left = `${centerX}px`;
+        dot.style.top = `${centerY}px`;
+        dot.style.setProperty('--dx', `${dx}px`);
+        dot.style.setProperty('--dy', `${dy}px`);
+        dot.style.width = `${6 + Math.random() * 8}px`;
+        dot.style.height = dot.style.width;
+
+        sparkleLayer.appendChild(dot);
+        setTimeout(() => dot.remove(), 1000);
+      }
+    }
+
+    // Page 1 -> Page 2 (Fly Hanumanji + Start Music)
+    hanumanBtn.addEventListener('click', () => {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      startMusic();
+      hanumanBtn.classList.add('flying');
+      burstSparkles(hanumanBtn);
+      page1.classList.add('exiting');
+
+      setTimeout(() => {
+        page1.classList.remove('active', 'exiting');
+        page2.classList.add('active');
+        isAnimating = false;
+      }, 950);
+    });
+
+    // Page 2 -> Page 3 (Unroll Royal Scroll)
+    toPage3Btn.addEventListener('click', () => {
+      page2.classList.remove('active');
+      page3.classList.add('active');
+    });
+
+    // Back / Replay Navigation
+    backTo1Btn.addEventListener('click', () => {
+      page2.classList.remove('active');
+      hanumanBtn.classList.remove('flying');
+      page1.classList.add('active');
+    });
+
+    backTo2Btn.addEventListener('click', () => {
+      page3.classList.remove('active');
+      page2.classList.add('active');
+    });
+
+    replayAllBtn.addEventListener('click', () => {
+      page3.classList.remove('active');
+      hanumanBtn.classList.remove('flying');
+      page1.classList.add('active');
+    });
+  </script>
+</body>
+</html>
