@@ -333,7 +333,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 20px 16px;
+      padding: 20px 16px 14px;
       overflow-y: auto;
     }
 
@@ -536,6 +536,18 @@
       cursor: pointer;
     }
 
+    /* Subtle Designer Watermark Footer */
+    .designer-watermark {
+      margin-top: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.9px;
+      color: rgba(69, 26, 3, 0.52);
+      text-align: center;
+      user-select: none;
+    }
+
     /* ==================== SPARKLES ==================== */
     .sparkle-layer {
       position: fixed;
@@ -716,6 +728,8 @@
           <button id="backTo2Btn" class="footer-chip">← Invitation</button>
           <button id="replayAllBtn" class="footer-chip">↺ Replay Cover</button>
         </div>
+
+        <footer class="designer-watermark">Designed by Raghav Sharma</footer>
       </div>
     </section>
   </div>
