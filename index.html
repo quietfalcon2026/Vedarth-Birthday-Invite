@@ -9,10 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fredoka:wght@500;600&family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Fine-tune Hanumanji's perch on Page 1 if needed */
-      --hanuman-top: 12.5%;
-      --hanuman-left: 48.5%;
-      --hanuman-width: 44%;
+      /* Fine-tune Hanumanji's exact perch on the wooden frame */
+      --hanuman-top: 11.5%;
+      --hanuman-left: 48%;
+      --hanuman-width: 48%;
 
       --gold: #f59e0b;
       --gold-light: #fde68a;
@@ -154,7 +154,7 @@
       left: var(--hanuman-left);
       width: var(--hanuman-width);
       transform: translateX(-50%);
-      background: none;
+      background: transparent;
       border: none;
       padding: 0;
       cursor: pointer;
@@ -167,53 +167,63 @@
 
     .divine-glow {
       position: absolute;
-      top: 42%;
+      top: 44%;
       left: 50%;
-      width: 82%;
+      width: 78%;
       aspect-ratio: 1 / 1;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background: radial-gradient(
         circle,
-        rgba(255, 214, 102, 0.72) 0%,
-        rgba(251, 146, 60, 0.32) 45%,
+        rgba(255, 214, 102, 0.65) 0%,
+        rgba(251, 146, 60, 0.25) 48%,
         rgba(255, 214, 102, 0) 72%
       );
       animation: auraPulse 2.4s ease-in-out infinite;
       pointer-events: none;
-      z-index: -1;
+      z-index: 1;
     }
 
     .tap-ripple {
       position: absolute;
-      top: 42%;
+      top: 44%;
       left: 50%;
-      width: 58%;
+      width: 55%;
       aspect-ratio: 1 / 1;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       border: 2.5px solid rgba(245, 158, 11, 0.78);
       animation: rippleOut 2.2s ease-out infinite;
       pointer-events: none;
-      z-index: -1;
+      z-index: 1;
     }
 
     .hanuman-img {
+      position: relative;
+      z-index: 5;
       width: 100%;
       height: auto;
       display: block;
-      filter: drop-shadow(0 8px 14px rgba(120, 53, 15, 0.28));
+      /* Fallback if opened locally via file:// where canvas cutout is blocked */
+      mix-blend-mode: multiply;
       animation: gentleFloat 2.8s ease-in-out infinite;
       transform-origin: center bottom;
       user-select: none;
       -webkit-user-drag: none;
     }
 
+    /* Applied automatically once JS removes the white background */
+    .hanuman-img.cutout-ready {
+      mix-blend-mode: normal;
+      filter: drop-shadow(0 8px 14px rgba(120, 53, 15, 0.3));
+    }
+
     .tap-pill {
       position: absolute;
-      top: -14%;
+      top: -6%;
       left: 50%;
       transform: translateX(-50%);
+      z-index: 20;
       background: linear-gradient(135deg, #f59e0b, #ea580c);
       color: #fff;
       font-family: 'Fredoka', sans-serif;
@@ -224,7 +234,7 @@
       border-radius: 999px;
       white-space: nowrap;
       box-shadow: 0 6px 16px rgba(234, 88, 12, 0.4);
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
       animation: badgeBounce 1.9s ease-in-out infinite;
       pointer-events: none;
     }
@@ -336,7 +346,6 @@
       position: relative;
     }
 
-    /* Top & Bottom Wooden/Gold Rollers */
     .scroll-roller {
       width: 100%;
       height: 24px;
@@ -364,7 +373,6 @@
     .scroll-roller::before { margin-left: -6px; }
     .scroll-roller::after  { margin-right: -6px; }
 
-    /* Hanging Crimson Tassels */
     .tassel {
       position: absolute;
       top: 18px;
@@ -379,7 +387,6 @@
     .tassel.left  { left: 12px; }
     .tassel.right { right: 12px; }
 
-    /* Crimson Royal Scroll Body */
     .scroll-body {
       width: 90%;
       background:
@@ -403,7 +410,6 @@
       opacity: 1;
     }
 
-    /* Inner decorative golden frame */
     .scroll-inner-border {
       border: 1.5px solid rgba(253, 230, 138, 0.55);
       border-radius: 10px;
@@ -577,7 +583,6 @@
     @keyframes hanumanFlyAway {
       0% {
         transform: translate(0, 0) scale(1) rotate(0deg);
-        filter: drop-shadow(0 8px 14px rgba(120, 53, 15, 0.28));
       }
       18% {
         transform: translate(0, 10px) scale(0.92, 0.88) rotate(-4deg);
@@ -635,6 +640,7 @@
             <span class="divine-glow"></span>
             <span class="tap-ripple"></span>
             <img
+              id="hanumanImg"
               src="hanuman.png"
               alt="Bal Hanumanji"
               class="hanuman-img"
@@ -723,6 +729,7 @@
     const page3 = document.getElementById('page-3');
 
     const hanumanBtn = document.getElementById('hanumanBtn');
+    const hanumanImg = document.getElementById('hanumanImg');
     const backTo1Btn = document.getElementById('backTo1Btn');
     const toPage3Btn = document.getElementById('toPage3Btn');
     const backTo2Btn = document.getElementById('backTo2Btn');
@@ -733,6 +740,69 @@
     const sparkleLayer = document.getElementById('sparkleLayer');
 
     let isAnimating = false;
+
+    /* Automatically removes solid white background from hanuman.png (keeps eyes/pearls intact) */
+    function removeOuterWhiteBackground(imgEl) {
+      try {
+        const canvas = document.createElement('canvas');
+        const w = imgEl.naturalWidth;
+        const h = imgEl.naturalHeight;
+        if (!w || !h) return;
+
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(imgEl, 0, 0);
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+        const visited = new Uint8Array(w * h);
+        const queue = [];
+
+        const isNearWhite = (idx) => {
+          const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
+          return a === 0 || (r > 235 && g > 235 && b > 235);
+        };
+
+        // Seed flood-fill from all 4 outer edges
+        for (let x = 0; x < w; x++) {
+          queue.push(x, (h - 1) * w + x);
+        }
+        for (let y = 1; y < h - 1; y++) {
+          queue.push(y * w, y * w + (w - 1));
+        }
+
+        while (queue.length > 0) {
+          const pos = queue.pop();
+          if (visited[pos]) continue;
+          visited[pos] = 1;
+
+          const idx = pos * 4;
+          if (!isNearWhite(idx)) continue;
+
+          data[idx + 3] = 0; // Make transparent
+
+          const x = pos % w;
+          const y = (pos - x) / w;
+          if (x > 0)     queue.push(pos - 1);
+          if (x < w - 1) queue.push(pos + 1);
+          if (y > 0)     queue.push(pos - w);
+          if (y < h - 1) queue.push(pos + w);
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        imgEl.src = canvas.toDataURL('image/png');
+        imgEl.classList.add('cutout-ready');
+      } catch (e) {
+        // Local file:// fallback automatically uses CSS mix-blend-mode: multiply
+      }
+    }
+
+    if (hanumanImg.complete) {
+      removeOuterWhiteBackground(hanumanImg);
+    } else {
+      hanumanImg.addEventListener('load', () => removeOuterWhiteBackground(hanumanImg), { once: true });
+    }
 
     function startMusic() {
       bgMusic.volume = 0.85;
